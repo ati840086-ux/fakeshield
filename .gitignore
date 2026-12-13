@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.env
+# trained model is rebuilt with `python -m fakeshield.train`
+models/*.joblib
