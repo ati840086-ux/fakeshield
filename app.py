@@ -11,9 +11,9 @@ from fakeshield.tips import TEXT
 st.set_page_config(page_title="FakeShield", page_icon="🛡️", layout="centered")
 
 if not os.path.exists("models/fakeshield.joblib"):
-    st.error("Model not found. Run:  python data/generate_dataset.py  then  python -m fakeshield.train")
-    st.stop()
-
+    from fakeshield.train import main as train_model
+    with st.spinner("Setting up the model for first use..."):
+        train_model()
 
 @st.cache_resource
 def get_bundle():
@@ -78,7 +78,7 @@ else:
     st.markdown(TEXT[lang]["report_steps"])
     st.subheader(TEXT[lang]["tips"])
     st.markdown(TEXT[lang]["tips_list"])
-    
+
 with st.expander("How does this work?"):
     st.write("Enter details you can see on a profile. A machine-learning model "
              "compares them with patterns of real and fake accounts and gives a risk score.")
