@@ -21,7 +21,7 @@ def main(csv="data/profiles.csv", out="models/fakeshield.joblib"):
     X, y = df[FEATURES], df["is_fake"]
     Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
 
-    model = RandomForestClassifier(n_estimators=300, max_depth=10, random_state=42, n_jobs=-1)
+    model = RandomForestClassifier(n_estimators=300, max_depth=15, random_state=42, n_jobs=-1)
     model.fit(Xtr, ytr)
 
     pred = (model.predict_proba(Xte)[:, 1] >= THRESHOLD).astype(int)

@@ -6,6 +6,7 @@ import streamlit as st
 
 from fakeshield.features import username_digit_ratio
 from fakeshield.predict import load, predict
+from fakeshield.tips import TEXT
 
 st.set_page_config(page_title="FakeShield", page_icon="🛡️", layout="centered")
 
@@ -20,6 +21,7 @@ def get_bundle():
 
 
 page = st.sidebar.radio("Menu", ["Check a profile", "Model results", "Report & safety tips"])
+
 st.title("🛡️ FakeShield")
 st.caption("Fake social media account detection - a Design Thinking prototype")
 
@@ -71,17 +73,12 @@ elif page == "Model results":
     st.caption(f"Decision threshold {m['threshold']} | train {m['n_train']} / test {m['n_test']} profiles")
 
 else:
-    st.subheader("How to report a fake account")
-    st.markdown(
-        "1. Open the profile -> menu (...) -> **Report**.\n"
-        "2. Choose *Pretending to be someone* / *Scam or fraud* / *Fake account*.\n"
-        "3. Take screenshots first, then block the account.\n"
-        "4. In India, report cyber fraud at **cybercrime.gov.in** or call **1930**."
-    )
-    st.subheader("Safety tips")
-    st.markdown(
-        "- Check mutual friends and when the account was created.\n"
-        "- Reverse-search profile photos (Google Lens / TinEye).\n"
-        "- Never send money or OTPs to online contacts.\n"
-        "- Keep your own account private and enable two-factor login."
-    )
+    lang = st.selectbox("Language / भाषा / ಭಾಷೆ", list(TEXT), key="lang")
+    st.subheader(TEXT[lang]["report"])
+    st.markdown(TEXT[lang]["report_steps"])
+    st.subheader(TEXT[lang]["tips"])
+    st.markdown(TEXT[lang]["tips_list"])
+    
+with st.expander("How does this work?"):
+    st.write("Enter details you can see on a profile. A machine-learning model "
+             "compares them with patterns of real and fake accounts and gives a risk score.")

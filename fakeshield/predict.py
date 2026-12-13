@@ -24,8 +24,13 @@ def _reasons(p: dict) -> list[str]:
         r.append("Follows far more accounts than follow it back")
     if p["account_age_days"] < 60:
         r.append("Very new account")
+    if p["has_external_url"] and p["bio_length"] < 10:
+        r.append("Has a link but almost no bio (common in spam accounts)")
+    if p["followers"] < 10 and p["following"] > 200:
+        r.append("Almost no followers but follows hundreds of accounts")
+    if p["is_private"]:
+        r.append("Account is private: this alone is NOT a sign of a fake account")
     return r
-
 
 def predict(bundle: dict, profile: dict) -> dict:
     df = add_ratio(pd.DataFrame([profile]))[FEATURES]
